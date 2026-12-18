@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Autoworkz | Off-Road Builds, Tires & Car Accessories in Jaro, Iloilo City</title>
+<meta name="description" content="DC Autoworkz, Iloilo's off-road specialist on Quintin Salas St, Jaro. Vehicle customization, overland builds, tires & mags, underchassis, auto accessories and detailing. Rated 4.9 on Google. Call 0910 178 3619.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#121416;
+    --char-2:#1B1E21;
+    --steel:#2A2E33;
+    --orange:#FF6A1A;
+    --orange-d:#E0550A;
+    --sand:#D9C9A3;
+    --mud:#8C7A56;
+    --text:#E9E6DF;
+    --muted:#9DA3A9;
+    --line:#2F343A;
+    --display:"Oswald", Impact, sans-serif;
+    --sans:"Barlow", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--char);color:var(--text);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+  h2{font-size:clamp(40px,5.4vw,70px);margin:12px 0 18px}
+  h2 span,h1 span{color:var(--orange)}
+  .label{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:500;letter-spacing:.22em;text-transform:uppercase;font-size:14px;color:var(--sand)}
+  .label::before{content:"";width:28px;height:3px;background:var(--orange)}
+  .lead{color:var(--muted);font-size:19px;max-width:580px}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:16px;transition:.2s;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+  .btn-or{background:var(--orange);color:#111}
+  .btn-or:hover{background:#fff}
+  .btn-gh{background:var(--steel);color:var(--text)}
+  .btn-gh:hover{background:var(--sand);color:#111}
+
+  /* topo pattern */
+  .topo{background-color:var(--char);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23D9C9A3' stroke-opacity='.07' stroke-width='1.4'%3E%3Cpath d='M-20 60 C60 20 120 100 200 60 S320 40 330 80'/%3E%3Cpath d='M-20 100 C60 60 120 140 200 100 S320 80 330 120'/%3E%3Cpath d='M-20 140 C70 110 110 190 210 150 S320 120 330 170'/%3E%3Cpath d='M-20 190 C50 160 140 240 220 200 S320 180 330 220'/%3E%3Cpath d='M-20 240 C60 210 130 290 210 250 S320 230 330 270'/%3E%3Cellipse cx='240' cy='40' rx='30' ry='16'/%3E%3Cellipse cx='240' cy='40' rx='16' ry='8'/%3E%3C/g%3E%3C/svg%3E")}
+
+  nav{position:sticky;top:0;z-index:40;background:rgba(18,20,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo .mk{width:48px;height:48px;background:var(--orange);color:#111;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:22px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+  .logo b{font-family:var(--display);font-size:24px;text-transform:uppercase;letter-spacing:.04em;line-height:1}
+  .logo small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand);margin-top:3px}
+  .nav-links{display:flex;gap:32px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:15px}
+  .nav-links a:hover{color:var(--orange)}
+  nav .btn{padding:12px 20px;font-size:14px}
+
+  /* hero */
+  .hero{padding:90px 0 0;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .hero h1{font-size:clamp(60px,8.4vw,118px);margin:22px 0 24px}
+  .hero .lead{margin-bottom:36px}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .truck{width:100%;max-width:620px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+  .ground{height:70px;background:linear-gradient(180deg,transparent,rgba(140,122,86,.25));border-bottom:3px solid var(--mud);margin-top:-20px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--char-2)}
+  .stat{padding:34px 26px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:var(--display);font-size:48px;line-height:1;color:#fff}
+  .stat b em{color:var(--orange);font-style:normal}
+  .stat small{color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600}
+
+  /* services */
+  section{padding:110px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px;margin-bottom:56px}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:2px solid var(--line)}
+  .svc{background:var(--char-2);padding:40px 34px;position:relative;transition:.25s;min-height:280px}
+  .svc:hover{background:var(--steel)}
+  .svc:hover .num{color:var(--orange)}
+  .svc .num{font-family:var(--display);font-size:16px;color:var(--mud);letter-spacing:.16em}
+  .svc .ic{width:56px;height:56px;margin:22px 0 20px;color:var(--orange)}
+  .svc h3{font-size:28px;margin-bottom:10px;color:#fff}
+  .svc p{color:var(--muted);font-size:16px}
+
+  /* build feature */
+  .build{background:var(--sand);color:#15171A}
+  .build .label{color:#5A4C2F}
+  .build .lead{color:#4C4434}
+  .build-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .spec{background:#15171A;color:var(--text);padding:40px;position:relative;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px))}
+  .spec h3{font-size:30px;color:#fff}
+  .spec .car{color:var(--orange);font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+  .spec ul{list-style:none;margin:24px 0}
+  .spec li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px dashed #3A3F45;font-weight:600}
+  .spec li span{color:var(--sand);font-weight:500;font-size:15px}
+  .spec blockquote{font-size:17px;color:var(--muted);font-style:italic;border-left:3px solid var(--orange);padding-left:16px}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+  .step{border-top:3px solid var(--orange);padding-top:24px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-size:52px;color:var(--steel);line-height:1;display:block}
+  .step h3{font-size:24px;margin:12px 0 8px;color:#fff}
+  .step p{color:var(--muted);font-size:16px}
+
+  /* reviews */
+  .revs{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+  .rv{background:var(--char-2);border:1px solid var(--line);padding:38px 34px}
+  .rv .st{color:var(--orange);letter-spacing:3px;font-size:18px}
+  .rv p{font-size:20px;line-height:1.5;margin:16px 0 20px;color:#fff}
+  .rv.big p{font-size:24px}
+  .rv cite{font-style:normal;font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:var(--sand)}
+  .stack{display:grid;gap:24px}
+  .score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+  .score div{background:var(--steel);padding:12px;text-align:center;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .score b{display:block;font-family:var(--display);color:var(--orange);font-size:24px}
+
+  /* visit */
+  .visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px}
+  .info{display:grid;gap:24px;margin:30px 0 34px}
+  .info h4{font-family:var(--display);text-transform:uppercase;letter-spacing:.18em;font-size:14px;color:var(--orange);font-weight:500}
+  .info p{font-size:19px;color:#fff}
+  .info small{color:var(--muted)}
+  .map{min-height:480px;border:2px solid var(--line);background:var(--char-2)}
+  .map iframe{width:100%;height:100%;min-height:480px;border:0;filter:grayscale(.8) contrast(1.05)}
+
+  .cta{background:var(--orange);color:#111;padding:70px 0}
+  .cta-in{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .cta h2{margin:0;font-size:clamp(36px,4.6vw,60px)}
+  .cta .btn-dk{background:#111;color:#fff}
+  .cta .btn-dk:hover{background:#fff;color:#111}
+
+  footer{padding:34px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .tags{font-family:var(--display);letter-spacing:.12em;color:var(--sand)}
+
+  .mbar{display:none}
+
+  @media (max-width:960px){
+    .hero-grid,.build-grid,.visit-grid,.revs{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:600px){
+    section{padding:80px 0}
+    .hero{padding-top:50px}
+    .svc-grid,.steps{grid-template-columns:1fr}
+    .svc{min-height:0}
+    .stat{padding:24px 18px}.stat b{font-size:38px}
+    .spec{padding:30px 24px}
+    .score{grid-template-columns:1fr 1fr}
+    nav .btn{display:none}
+    .logo small{display:none}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:12px;z-index:50}
+    .mbar .btn{justify-content:center;box-shadow:0 10px 20px rgba(0,0,0,.5)}
+    footer{padding-bottom:100px}
+  }
+  .ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.22em;flex:none}
+
+  /* MOBILE MENU */
+  .nav-toggle{display:none;position:relative;width:44px;height:44px;flex:none;margin-left:12px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+  .nav-toggle span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+  .nav-toggle span:nth-child(1){top:15px}.nav-toggle span:nth-child(2){top:21px}.nav-toggle span:nth-child(3){top:27px}
+  nav.open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  nav.open .nav-toggle span:nth-child(2){opacity:0}
+  nav.open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .nav-links .nav-cta{display:none}
+  @media (max-width:960px){
+    .nav-toggle{display:block}
+    .nav-in>:nth-last-child(2):not(.nav-links){margin-left:auto}
+    nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;z-index:60;background:var(--char);padding:6px 24px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 22px 36px -22px rgba(0,0,0,.4)}
+    nav.open .nav-links>a:not(.nav-cta){padding:14px 0;border-bottom:1px solid var(--line)}
+    nav.open .nav-links>a::after{display:none}
+  }
+  @media (max-width:600px){
+    nav.open .nav-links .nav-cta{display:flex;justify-content:center;margin-top:18px}
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div style="background:#1f2328;color:#f3f4f6;font:500 13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:9px 14px;position:relative;z-index:100">Preview website prepared for <strong>DC Autoworkz</strong> &middot; not yet the official site</div>
+
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><span class="mk">DC</span><span><b>DC Autoworkz</b><small>Off-Road & Car Accessories</small></span></a>
+    <div class="nav-links" id="site-menu">
+      <a href="#services">Services</a>
+      <a href="#builds">Builds</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-or nav-cta" href="tel:+639101783619">Call the Shop</a>
+    </div>
+    <a class="btn btn-or" href="tel:+639101783619">Call the Shop</a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero topo" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label">Iloilo's Off-Road Specialist</span>
+      <h1>Forged<br>&amp; <span>built</span><br>for adventure.</h1>
+      <p class="lead">Vehicle customization, overland builds, tires &amp; mags, underchassis and detailing, done right with no shortcuts. Make your ride adventure-ready at DC Autoworkz, Jaro.</p>
+      <div class="ctas">
+        <a class="btn btn-or" href="https://m.me/DCAUTOWORKZ.OFFROAD" target="_blank" rel="noopener">Get a Free Quote →</a>
+        <a class="btn btn-gh" href="#services">Our Services</a>
+      </div>
+    </div>
+    <div>
+      <!-- 4x4 illustration -->
+      <svg class="truck" viewBox="0 0 620 360" aria-hidden="true">
+        <!-- roof rack + tent -->
+        <rect x="150" y="70" width="290" height="12" fill="#3A3F45"/>
+        <g fill="#3A3F45"><rect x="165" y="82" width="8" height="22"/><rect x="290" y="82" width="8" height="22"/><rect x="415" y="82" width="8" height="22"/></g>
+        <rect x="170" y="44" width="200" height="26" rx="4" fill="#8C7A56"/>
+        <rect x="170" y="44" width="200" height="8" rx="3" fill="#A6926A"/>
+        <!-- body -->
+        <path d="M120 240 L130 170 Q138 108 190 104 L420 104 Q458 104 470 140 L488 190 L560 200 Q580 204 582 226 L584 250 L120 250 Z" fill="#2A2E33"/>
+        <path d="M150 168 Q156 122 196 120 L300 120 L300 172 Z" fill="#5C7A8C"/>
+        <path d="M312 120 L414 120 Q440 120 450 146 L462 172 L312 172 Z" fill="#5C7A8C"/>
+        <rect x="300" y="120" width="12" height="52" fill="#2A2E33"/>
+        <path d="M120 206 L584 214" stroke="#FF6A1A" stroke-width="6"/>
+        <!-- rear ladder -->
+        <g stroke="#555B62" stroke-width="5"><path d="M128 110 L118 236"/><path d="M142 110 L132 236"/></g>
+        <!-- snorkel -->
+        <path d="M470 160 L478 92 L496 88" stroke="#15171A" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <!-- bumper -->
+        <rect x="548" y="236" width="50" height="22" fill="#15171A"/>
+        <rect x="110" y="236" width="40" height="22" fill="#15171A"/>
+        <circle cx="574" cy="222" r="8" fill="#FFE3A0"/>
+        <!-- wheels -->
+        <g>
+          <circle cx="210" cy="272" r="62" fill="#111"/>
+          <circle cx="210" cy="272" r="62" fill="none" stroke="#2A2E33" stroke-width="10" stroke-dasharray="10 8"/>
+          <circle cx="210" cy="272" r="34" fill="#3A3F45"/>
+          <circle cx="210" cy="272" r="12" fill="#FF6A1A"/>
+          <circle cx="482" cy="272" r="62" fill="#111"/>
+          <circle cx="482" cy="272" r="62" fill="none" stroke="#2A2E33" stroke-width="10" stroke-dasharray="10 8"/>
+          <circle cx="482" cy="272" r="34" fill="#3A3F45"/>
+          <circle cx="482" cy="272" r="12" fill="#FF6A1A"/>
+        </g>
+        <!-- dust -->
+        <g fill="#8C7A56" opacity=".35"><circle cx="70" cy="300" r="22"/><circle cx="40" cy="316" r="14"/><circle cx="100" cy="320" r="12"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="ground"></div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>4.9<em>★</em></b><small>48 Google reviews</small></div>
+  <div class="stat"><b>64<em>K</em></b><small>Facebook followers</small></div>
+  <div class="stat"><b>100<em>%</em></b><small>Recommend on Facebook</small></div>
+  <div class="stat"><b>6<em>/wk</em></b><small>Open Mon – Sat</small></div>
+</div>
+
+<section class="topo" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">What we do</span>
+        <h2>Built in <span>Jaro.</span><br>Ready for anywhere.</h2>
+      </div>
+      <p class="lead">From your daily driver to a full overland rig, our team explains every option and treats your vehicle like their own.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><span class="num">01</span>
+        <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 36 L12 20 H44 L50 36 Z"/><circle cx="16" cy="40" r="6"/><circle cx="40" cy="40" r="6"/><path d="M14 14 H42"/></svg>
+        <h3>Off-Road & Overland Builds</h3><p>Roof racks, ladders, awning tents, snorkels and full overland setups.</p></div>
+      <div class="svc"><span class="num">02</span>
+        <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><circle cx="28" cy="28" r="22"/><circle cx="28" cy="28" r="9"/><path d="M28 6v10M28 40v10M6 28h10M40 28h10"/></svg>
+        <h3>Tires & Mags</h3><p>All-terrain and mud-terrain tires at some of the best prices in Panay, fitted on the spot.</p></div>
+      <div class="svc"><span class="num">03</span>
+        <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 20h40M8 36h40"/><path d="M14 20v16M42 20v16"/><path d="M22 14l-4 6M34 14l4 6M22 42l-4-6M34 42l4-6"/></svg>
+        <h3>Underchassis</h3><p>Suspension, lift kits, shocks and underchassis repair to keep you planted on rough roads.</p></div>
+      <div class="svc"><span class="num">04</span>
+        <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 40 L30 20"/><path d="M26 12 a10 10 0 0 0 18 10 l-6 -6 Z"/><path d="M8 44 l6 -6 4 4 -6 6 Z"/></svg>
+        <h3>Vehicle Customization</h3><p>Lights, bumpers, bull bars and performance upgrades. All-out makeovers for your next iconic car.</p></div>
+      <div class="svc"><span class="num">05</span>
+        <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="16" width="36" height="26" rx="3"/><path d="M18 16v-6h20v6M10 26h36"/></svg>
+        <h3>Auto Accessories</h3><p>Quality, branded accessories in stock, with honest recommendations based on how you drive.</p></div>
+      <div class="svc"><span class="num">06</span>
+        <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><path d="M28 8 C20 20 14 26 14 34 a14 14 0 0 0 28 0 C42 26 36 20 28 8Z"/><path d="M22 34a6 6 0 0 0 6 6"/></svg>
+        <h3>Detailing & Maintenance</h3><p>Keep your rig clean and in shape, before and after every trip.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="builds">
+  <div class="wrap build-grid">
+    <div>
+      <span class="label">Featured build</span>
+      <h2>Weekend-ready<br>in one visit</h2>
+      <p class="lead">One of our happy customers turned a Suzuki Jimny into a camping-ready overlander. Clean, solid installation with no shortcuts, tested on muddy, uneven trails the following weekend.</p>
+      <div class="ctas" style="margin-top:30px">
+        <a class="btn btn-or" href="https://m.me/DCAUTOWORKZ.OFFROAD" target="_blank" rel="noopener">Plan Your Build</a>
+      </div>
+    </div>
+    <div class="spec">
+      <div class="car">Build sheet · Suzuki Jimny JB74</div>
+      <h3>Overland Package</h3>
+      <ul>
+        <li>Roof rack <span>Rock-steady on rough roads</span></li>
+        <li>Rear ladder <span>Easy roof access</span></li>
+        <li>Awning tent <span>Fast & secure setup</span></li>
+        <li>All-terrain tires <span>More grip and comfort</span></li>
+      </ul>
+      <blockquote>“If you're into off-roading, camping, or just want your car to be adventure-ready, this is the place to go.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="topo">
+  <div class="wrap">
+    <span class="label">How it works</span>
+    <h2>From idea to <span>trail</span></h2>
+    <div class="steps" style="margin-top:46px">
+      <div class="step"><h3>Message or call</h3><p>Tell us your vehicle and what you want to build.</p></div>
+      <div class="step"><h3>Get options</h3><p>We explain every option and recommend what fits your travel needs.</p></div>
+      <div class="step"><h3>We install</h3><p>Clean, solid work by our team, done right the first time.</p></div>
+      <div class="step"><h3>Hit the road</h3><p>Drive out adventure-ready, and come back anytime.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">4.9 ★ on Google</span>
+        <h2>Riders trust <span>#TeamDC</span></h2>
+      </div>
+    </div>
+    <div class="revs">
+      <div class="rv big">
+        <div class="st">★★★★★</div>
+        <p>“I felt like I went home with the absolute best tire bargain in Panay Island. Brand-new tires, quality service. Highly recommended!”</p>
+        <cite>Angelo C. · Local Guide</cite>
+        <div class="score" style="margin-top:24px">
+          <div><b>10/10</b>Location</div><div><b>10/10</b>Staff</div><div><b>10/10</b>Service</div><div><b>11/10</b>Price</div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="rv"><div class="st">★★★★★</div><p>“Good quality services. Very accommodating. Always worth the money. Already my 3rd time availing their services.”</p><cite>Leemer C.</cite></div>
+        <div class="rv"><div class="st">★★★★★</div><p>“They took good care of my vehicle, explained everything clearly, and delivered quality work.”</p><cite>Mark P.</cite></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="topo">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="label">Visit the shop</span>
+      <h2>Find us in <span>Jaro</span></h2>
+      <div class="info">
+        <div><h4>Address</h4><p>Quintin Salas St, Jaro, Iloilo City<br><small>On the way to Tacas, Jaro</small></p></div>
+        <div><h4>Hours</h4><p>Mon – Sat · 8:00 AM – 5:00 PM<br><small>Closed Sundays</small></p></div>
+        <div><h4>Call</h4><p><a href="tel:+639101783619">0910 178 3619</a> · <a href="tel:+63333235853">(033) 323 5853</a></p></div>
+        <div><h4>Email</h4><p><a href="mailto:dc.autoworkz2018@gmail.com">dc.autoworkz2018@gmail.com</a></p></div>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-or" href="tel:+639101783619">Call Now</a>
+        <a class="btn btn-gh" href="https://www.google.com/maps/place/DC+AUTOWORKZ+OFF+ROAD+SPECIALIST+AND+CAR+ACCESSORIES/data=!4m2!3m1!1s0x33aee536d5b5570f:0xda838a48e200850f" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" title="Map to DC Autoworkz" src="https://www.google.com/maps?q=10.7435249,122.5597149&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap cta-in">
+    <h2>Ready to build your rig?</h2>
+    <div class="ctas">
+      <a class="btn btn-dk" href="https://m.me/DCAUTOWORKZ.OFFROAD" target="_blank" rel="noopener">Message Us on Facebook</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><span class="mk">DC</span><span><b>DC Autoworkz</b></span></a>
+    <span class="tags">#TEAMDC · #PERFORMANCE&amp;ENGINEERING · #FORGED&amp;BUILT</span>
+    <span>© 2026 DC Autoworkz · Jaro, Iloilo City</span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-or" href="tel:+639101783619">Call</a>
+  <a class="btn btn-gh" href="https://m.me/DCAUTOWORKZ.OFFROAD" target="_blank" rel="noopener">Message</a>
+</div>
+
+<script>
+(()=>{const n=document.querySelector('nav'),b=n&&n.querySelector('.nav-toggle');if(!b)return;
+const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};
+b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});
+n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
+addEventListener('resize',()=>{if(innerWidth>960)set(false)});})();
+</script>
+</body>
+</html>
